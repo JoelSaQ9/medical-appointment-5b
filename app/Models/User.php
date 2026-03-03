@@ -1,6 +1,9 @@
 <?php
 
 namespace App\Models;
+const ROLE_ADMIN = 'admin';
+const ROLE_DOCTOR = 'doctor';
+const ROLE_PATIENT = 'patient';
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

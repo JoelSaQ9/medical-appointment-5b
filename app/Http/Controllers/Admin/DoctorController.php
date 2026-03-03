@@ -29,7 +29,7 @@ class DoctorController extends Controller
             'user_id' => 'required|exists:users,id',
             'speciality_id' => 'required|exists:specialities,id',
             'medical_license_number' => 'required|string|max:255',
-            'biography' => 'nullable|string',
+            'biography' => 'nullable|string|max:255',
         ]);
 
         Doctor::create($request->all());
@@ -50,20 +50,19 @@ class DoctorController extends Controller
         return view('admin.doctors.edit', compact('doctor', 'users', 'specialities'));
     }
 
-    public function update(Request $request, Doctor $doctor)
-    {
-        $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'speciality_id' => 'required|exists:specialities,id', 
-            'medical_license_number' => 'required',
-            'biography' => 'nullable',
-        ]);
+ public function update(Request $request, Doctor $doctor)
+{
+    $request->validate([
+        'user_id' => 'required|exists:users,id',
+        'speciality_id' => 'required|exists:specialities,id', 
+        'medical_license_number' => 'required|string|max:255',
+        'biography' => 'nullable|string|max:2', // Ahora sí lanzará error si pones más de 2
+    ]);
 
-        $doctor->update($request->all());
+    $doctor->update($request->all());
 
-        return redirect()->route('admin.doctors.index')->with('success', 'Actualizado correctamente');
-    }
-
+    return redirect()->route('admin.doctors.index')->with('success', 'Actualizado correctamente');
+}
     public function destroy(Doctor $doctor)
     {
         $doctor->delete();

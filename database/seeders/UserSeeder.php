@@ -26,4 +26,5 @@ class UserSeeder extends Seeder
             // Asignar el ID del rol correspondiente
         ])->assignRole('Doctor');
     }
+    //lol
 }

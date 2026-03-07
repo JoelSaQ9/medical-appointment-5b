@@ -36,7 +36,24 @@ $links = [
     'href' => route('admin.doctors.index'),
     'active' => request()->routeIs('admin.doctors.*'),
 ],
-   
+[
+    'name' => 'Citas médicas',
+        'icon' => 'fa-solid fa-calendar-check',
+        'href' => '#',
+        'active' => false,
+    ],
+    [
+        'name' => 'Calendario',
+        'icon' => 'fa-regular fa-calendar',
+        'href' => '#',
+        'active' => false,
+    ],
+    [
+        'name' => 'Soporte',
+        'icon' => 'fa-solid fa-headset',
+        'href' => route('tickets.index'),
+        'active' => request()->routeIs('tickets.*'),
+    ],
 ];
 @endphp
 
